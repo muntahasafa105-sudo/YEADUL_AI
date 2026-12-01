@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>YEADUL AI</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="neon-blue">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Y<span>✦</span></div>
+        <div><strong>YEADUL <em>AI</em></strong><small>YOUR SMART ASSISTANT</small></div>
+        <button class="icon-btn mobile-only" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <button class="new-chat-btn" id="newChatBtn"><span>＋</span> নতুন Chat</button>
+      <div class="side-label">RECENT CHATS</div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <button class="profile-card" id="openProfile">
+          <img id="sideAvatar" alt="Profile" src="">
+          <span><b id="sideName">Yeadul</b><small>Personal account</small></span>
+          <span class="dots">•••</span>
+        </button>
+        <button class="side-setting" id="openSettings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="top-title"><span class="status-dot"></span> YEADUL AI <small id="modelBadge">Gemini</small></div>
+        <button class="icon-btn" id="topSettings" aria-label="Settings">⚙</button>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><span>Y</span><i></i></div>
+          <p class="eyebrow">WELCOME TO YOUR AI SPACE</p>
+          <h1>কী জানতে চাও <span>আজ?</span></h1>
+          <p class="welcome-sub">প্রশ্ন করো, শিখো, আইডিয়া তৈরি করো। আমি সাহায্য করতে প্রস্তুত।</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="বিজ্ঞান কী? সহজ ভাষায় বুঝিয়ে দাও।"><b>✧</b><span>বিজ্ঞান সহজভাবে বুঝিয়ে দাও</span></button>
+            <button class="suggestion" data-prompt="আমাকে একটি সৃজনশীল গল্পের আইডিয়া দাও।"><b>✧</b><span>একটি গল্পের আইডিয়া দাও</span></button>
+            <button class="suggestion" data-prompt="HTML দিয়ে একটি ছোট অ্যাপ বানানোর ধারণা দাও।"><b>✧</b><span>অ্যাপ বানাতে সাহায্য করো</span></button>
+            <button class="suggestion" data-prompt="আজকের জন্য একটি ভালো শেখার পরিকল্পনা তৈরি করো।"><b>✧</b><span>আজ কী শিখতে পারি?</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="thinking" id="thinking" hidden><span class="thinking-pulse"></span> ইয়াদুল ভাবছে<span class="thinking-dots">...</span></div>
+        <form class="composer" id="chatForm">
+          <textarea id="promptInput" rows="1" placeholder="YEADUL AI-কে কিছু জিজ্ঞেস করো..." aria-label="Message"></textarea>
+          <div class="composer-bottom">
+            <span class="composer-hint">বাংলা • English</span>
+            <button class="send-btn" id="sendBtn" type="submit" aria-label="Send">↑</button>
+          </div>
+        </form>
+        <p class="disclaimer">YEADUL AI ভুল করতে পারে। গুরুত্বপূর্ণ তথ্য যাচাই করে নাও।</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <section class="settings-panel" id="settingsPanel" aria-hidden="true">
+    <div class="panel-head"><div><p class="eyebrow">PERSONALISE YOUR SPACE</p><h2>Settings</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
+    <div class="settings-content">
+      <section class="setting-section">
+        <h3>প্রোফাইল</h3>
+        <div class="profile-edit">
+          <label class="avatar-upload" for="avatarInput"><img id="profilePreview" alt="Profile picture"><span>＋</span></label>
+          <input type="file" id="avatarInput" accept="image/*" hidden>
+          <div class="profile-fields"><label for="nameInput">নাম</label><input id="nameInput" maxlength="32" placeholder="তোমার নাম"><button class="small-btn" id="saveProfile">Save Profile</button></div>
+        </div>
+      </section>
+
+      <section class="setting-section">
+        <h3>Neon Theme <span class="tiny-tag">10 THEMES</span></h3>
+        <p class="muted">একটি Theme বেছে নিলে পুরো অ্যাপের রং বদলে যাবে।</p>
+        <div class="theme-grid" id="themeGrid"></div>
+      </section>
+
+      <section class="setting-section">
+        <h3>AI Provider & API</h3>
+        <div class="secure-note"><strong>🔒 Google Gemini API</strong><p class="muted">API Key Backend Server-এর Environment Variables-এ থাকবে। এখানে Key লিখতে হবে না।</p></div>
+        <label class="field-label" for="modelSelect">Gemini Model</label>
+        <div class="model-row"><select id="modelSelect"><option value="gemini-2.5-flash">gemini-2.5-flash</option></select><button class="small-btn" id="loadModels" type="button">মডেল লোড</button></div>
+        <p class="muted" id="modelStatus">API Key যোগ করে মডেল লোড করতে পারো।</p>
+        <label class="field-label" for="serverUrl">Backend URL</label>
+        <input id="serverUrl" class="full-input" placeholder="যেমন: https://your-app.onrender.com">
+        <p class="muted">লোকাল পরীক্ষার জন্য: http://localhost:3000</p>
+        <button class="small-btn primary-outline" id="saveApiSettings">API Settings Save</button>
+      </section>
+
+      <section class="setting-section">
+        <h3>ভাষা</h3>
+        <select id="languageSelect" class="full-input"><option value="auto">Auto (প্রশ্নের ভাষায় উত্তর)</option><option value="bn">বাংলা</option><option value="en">English</option></select>
+      </section>
+      <section class="setting-section danger-zone">
+        <h3>Chat Data</h3>
+        <button class="danger-btn" id="clearHistory">সব Chat History মুছে ফেলুন</button>
+      </section>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/settings.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

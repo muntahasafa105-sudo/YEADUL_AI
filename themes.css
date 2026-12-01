@@ -1,0 +1,15 @@
+:root {
+  --bg:#070d18; --panel:#0b1424; --panel2:#101d31; --surface:#111f33;
+  --text:#eaf4ff; --muted:#91a4bc; --accent:#28a9ff; --accent2:#8b5cf6;
+  --glow:rgba(40,169,255,.42); --border:rgba(71,151,218,.25); --user:#102c49;
+}
+body[data-theme="neon-blue"]{--bg:#070d18;--panel:#0b1424;--panel2:#101d31;--surface:#111f33;--accent:#28a9ff;--accent2:#7668ff;--glow:rgba(40,169,255,.45);--border:rgba(40,169,255,.25);--user:#102c49}
+body[data-theme="cyber-purple"]{--bg:#10091b;--panel:#190f29;--panel2:#24143a;--surface:#2a1940;--accent:#b66cff;--accent2:#ff5bd6;--glow:rgba(182,108,255,.42);--border:rgba(182,108,255,.27);--user:#321b4c}
+body[data-theme="neon-green"]{--bg:#06140f;--panel:#0a1d16;--panel2:#10291e;--surface:#153526;--accent:#39f58a;--accent2:#00d5b0;--glow:rgba(57,245,138,.38);--border:rgba(57,245,138,.25);--user:#103a2a}
+body[data-theme="laser-pink"]{--bg:#190817;--panel:#230d20;--panel2:#32132d;--surface:#3b1935;--accent:#ff55bd;--accent2:#ff8bcb;--glow:rgba(255,85,189,.4);--border:rgba(255,85,189,.25);--user:#481a3c}
+body[data-theme="electric-cyan"]{--bg:#06151b;--panel:#0a2029;--panel2:#10303a;--surface:#153944;--accent:#00eaff;--accent2:#43bfff;--glow:rgba(0,234,255,.4);--border:rgba(0,234,255,.25);--user:#10404b}
+body[data-theme="neon-red"]{--bg:#19090d;--panel:#250e14;--panel2:#35151d;--surface:#401a24;--accent:#ff475f;--accent2:#ff875b;--glow:rgba(255,71,95,.4);--border:rgba(255,71,95,.25);--user:#4b1b26}
+body[data-theme="cyber-orange"]{--bg:#191006;--panel:#24170a;--panel2:#35220e;--surface:#402a12;--accent:#ff9d35;--accent2:#ffd166;--glow:rgba(255,157,53,.4);--border:rgba(255,157,53,.25);--user:#4b2c10}
+body[data-theme="galaxy-violet"]{--bg:#0e0a1c;--panel:#17112c;--panel2:#21183d;--surface:#2b2050;--accent:#8d72ff;--accent2:#d17bff;--glow:rgba(141,114,255,.43);--border:rgba(141,114,255,.26);--user:#30205a}
+body[data-theme="toxic-lime"]{--bg:#111605;--panel:#1b2209;--panel2:#29320d;--surface:#343f13;--accent:#c9ff3d;--accent2:#75f04d;--glow:rgba(201,255,61,.35);--border:rgba(201,255,61,.24);--user:#354414}
+body[data-theme="neon-rainbow"]{--bg:#0b0c1a;--panel:#12152a;--panel2:#1b2040;--surface:#23294c;--accent:#52e6ff;--accent2:#ff69c9;--glow:rgba(82,230,255,.4);--border:rgba(150,110,255,.3);--user:#202c50}
